@@ -1,0 +1,13 @@
+{
+  "display_name": "meow",
+  "fields": {
+    "OS": "Arch Linux / Windows / macOS",
+    "WM": "Hyprland",
+    "Shell": "zsh&bash",
+    "Terminal": "Kitty",
+    "Field": "Cybersecurity",
+    "Learning": "C / HTML / CSS",
+    "Interests": "Privacy / Open Source / Linux"
+  },
+  "quote": "May suffering never turn into cruelty."
+}
