@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" viewBox="0 0 900 530" role="img" aria-labelledby="title desc">
 <title id="title">Raven / Fastfetch-inspired GitHub profile</title>
-<desc id="desc">OS: Arch Linux / Windows / macOS; WM: Hyprland; Shell: zsh; Terminal: Kitty; Field: Cybersecurity; Learning: C / HTML / CSS; Interests: Privacy / Open Source / Linux; Public repos: —; Stars received: —; Indexed commits: —; Followers: —</desc>
+<desc id="desc">OS: Arch Linux / Windows / macOS; WM: Hyprland; Shell: zsh&amp;bash; Terminal: Kitty; Field: Cybersecurity; Learning: C / HTML / CSS; Interests: Privacy / Open Source / Linux; Public repos: 7; Stars received: 5; Indexed commits: 41; Followers: 3</desc>
 <rect x="1" y="1" width="898" height="528" rx="13" fill="#14141e" stroke="#39364c" stroke-width="2"/>
 <path d="M14 1 H886 Q899 1 899 14 V38 H1 V14 Q1 1 14 1Z" fill="#1d1c2b"/>
 <path d="M1 38 H899" stroke="#39364c"/>
@@ -44,7 +44,7 @@
 <text x="350" y="144" fill="#c6a0f6" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">WM:</text>
 <text x="494" y="144" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Hyprland</text>
 <text x="350" y="169" fill="#c6a0f6" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Shell:</text>
-<text x="494" y="169" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">zsh</text>
+<text x="494" y="169" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">zsh&amp;bash</text>
 <text x="350" y="194" fill="#c6a0f6" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Terminal:</text>
 <text x="494" y="194" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">Kitty</text>
 <text x="350" y="219" fill="#c6a0f6" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Field:</text>
@@ -56,13 +56,13 @@
 <text x="350" y="306" fill="#f5bde6" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">GitHub / public stats</text>
 <path d="M350 319 H875" stroke="#39364c"/>
 <text x="350" y="343" fill="#8aadf4" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Public repos:</text>
-<text x="520" y="343" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">—</text>
+<text x="520" y="343" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">7</text>
 <text x="350" y="369" fill="#8aadf4" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Stars received:</text>
-<text x="520" y="369" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">—</text>
+<text x="520" y="369" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">5</text>
 <text x="350" y="395" fill="#8aadf4" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Indexed commits:</text>
-<text x="520" y="395" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">—</text>
+<text x="520" y="395" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">41</text>
 <text x="350" y="421" fill="#8aadf4" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Followers:</text>
-<text x="520" y="421" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">—</text>
+<text x="520" y="421" fill="#e4e4ef" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">3</text>
 <rect x="36" y="452" width="29" height="15" rx="1" fill="#ed8796"/>
 <rect x="67" y="452" width="29" height="15" rx="1" fill="#f5bde6"/>
 <rect x="98" y="452" width="29" height="15" rx="1" fill="#c6a0f6"/>
