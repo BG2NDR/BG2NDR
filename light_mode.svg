@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" viewBox="0 0 900 530" role="img" aria-labelledby="title desc">
 <title id="title">Raven / Fastfetch-inspired GitHub profile</title>
-<desc id="desc">OS: Arch Linux / Windows / macOS; WM: Hyprland; Shell: zsh&amp;bash; Terminal: Kitty; Field: Cybersecurity; Learning: C / HTML / CSS; Interests: Privacy / Open Source / Linux; Public repos: 7; Stars received: 5; Indexed commits: 42; Followers: 3</desc>
+<desc id="desc">OS: Arch Linux / Windows / macOS; WM: Hyprland; Shell: zsh&amp;bash; Terminal: Kitty; Field: Cybersecurity; Learning: C / HTML / CSS; Interests: Privacy / Open Source / Linux; Public repos: 7; Stars received: 5; Indexed commits: 47; Followers: 3</desc>
 <rect x="1" y="1" width="898" height="528" rx="13" fill="#faf5fc" stroke="#dcd0e6" stroke-width="2"/>
 <path d="M14 1 H886 Q899 1 899 14 V38 H1 V14 Q1 1 14 1Z" fill="#eee6f4"/>
 <path d="M1 38 H899" stroke="#dcd0e6"/>
@@ -60,7 +60,7 @@
 <text x="350" y="369" fill="#355b9e" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Stars received:</text>
 <text x="520" y="369" fill="#332c40" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">5</text>
 <text x="350" y="395" fill="#355b9e" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Indexed commits:</text>
-<text x="520" y="395" fill="#332c40" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">42</text>
+<text x="520" y="395" fill="#332c40" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">47</text>
 <text x="350" y="421" fill="#355b9e" font-size="14" font-weight="700" text-anchor="start" xml:space="preserve">Followers:</text>
 <text x="520" y="421" fill="#332c40" font-size="14" font-weight="400" text-anchor="start" xml:space="preserve">3</text>
 <rect x="36" y="452" width="29" height="15" rx="1" fill="#c95a72"/>
