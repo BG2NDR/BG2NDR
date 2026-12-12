@@ -4,7 +4,9 @@ import argparse
 import json
 import os
 import re
+import time
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from xml.sax.saxutils import escape
@@ -20,10 +22,57 @@ THEMES = {
 
 def get(path, **params):
     url = API + path + ('?' + urlencode(params) if params else '')
-    # Deliberately unauthenticated: only public data, never private repo data.
-    req = Request(url, headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'personal-fastfetch-profile'})
-    with urlopen(req, timeout=30) as resp:
-        return json.load(resp)
+    # Use the repository-scoped Actions token if available. Never log it.
+    token = os.environ.get('GITHUB_TOKEN')
+    for attempt in range(3):
+        req = Request(url, headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'personal-fastfetch-profile'})
+        if token:
+            # Do not forward the credential on HTTP redirects.
+            req.add_unredirected_header('Authorization', 'Bearer ' + token)
+        try:
+            with urlopen(req, timeout=30) as resp:
+                return json.load(resp)
+        except HTTPError as exc:
+            body = exc.read().lower()
+            limited = exc.code == 429 or (exc.code == 403 and (
+                exc.headers.get('X-RateLimit-Remaining') == '0'
+                or exc.headers.get('Retry-After') is not None
+                or b'rate limit' in body))
+            if limited:
+                delays = []
+                retry_after = exc.headers.get('Retry-After')
+                if retry_after is not None:
+                    try:
+                        delays.append(max(0, int(retry_after)))
+                    except ValueError:
+                        # Unknown format: fail rather than risk retrying too early.
+                        raise exc
+                if exc.headers.get('X-RateLimit-Remaining') == '0':
+                    try:
+                        delays.append(max(0, int(exc.headers['X-RateLimit-Reset']) - time.time()) + 1)
+                    except (KeyError, TypeError, ValueError):
+                        raise exc
+                delay = max(delays, default=60 * 2**attempt)
+            elif exc.code in (500, 502, 503, 504):
+                delay = 5 * 2**attempt
+                retry_after = exc.headers.get('Retry-After')
+                if retry_after is not None:
+                    try:
+                        delay = max(delay, int(retry_after))
+                    except ValueError:
+                        raise exc
+            else:
+                raise
+            if attempt == 2 or delay > 90:
+                # Preserve the last successful SVGs; report the real failure.
+                raise
+            print(f'GitHub API HTTP {exc.code}; retrying in {delay:.0f}s.', flush=True)
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            delay = 5 * 2**attempt
+            print(f'GitHub API network error; retrying in {delay}s.', flush=True)
+        time.sleep(delay)
 
 
 def public_stats(user):
@@ -39,7 +88,7 @@ def public_stats(user):
             break
     else:
         raise RuntimeError('Repository pagination limit exceeded')
-    result = get('/search/commits', q='author:' + user, per_page=1)
+    result = get('/search/commits', q='author:' + user + ' is:public', per_page=1)
     commits = 'N/A' if result.get('incomplete_results') else f"{result['total_count']:,}"
     return {
         'Public repos': f'{len(repos):,}',
